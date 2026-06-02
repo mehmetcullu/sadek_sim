@@ -1,0 +1,18 @@
+services:
+  sadek:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: sadek_ros
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Repo kökü container içinde /ws/src olsun (çünkü paketler kökte)
+      - ./:/ws/src:rw
+      # Gazebo modelleri hosttan da görülsün
+      - ${HOME}/.gazebo/models:/root/.gazebo/models:rw
+    stdin_open: true
+    tty: true

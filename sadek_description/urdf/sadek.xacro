@@ -1,0 +1,320 @@
+<?xml version="1.0" ?>
+<robot name="sadek" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find sadek_description)/urdf/materials.xacro" />
+  <xacro:include filename="$(find sadek_description)/urdf/sadek.trans" />
+  <xacro:include filename="$(find sadek_description)/urdf/sadek.gazebo" />
+  <xacro:include filename="$(find sadek_description)/urdf/rplidar_s2.xacro"/>
+  <xacro:include filename="$(find sadek_description)/urdf/d435_camera.xacro"/>
+
+  <!-- ============================================================
+       WHEEL COLLISION DIMENSIONS (back-calculated from inertia)
+         izz  = 0.5 * m * r²  →  r = sqrt(2 * izz / m) ≈ 0.247 m
+         ixx  = (1/12)*m*(3r²+h²)  →  h ≈ 0.08 m
+       All wheels spin about their local Z axis, so the cylinder
+       axis is left at the URDF default (Z).
+  ============================================================ -->
+  <xacro:property name="wheel_radius" value="0.225"/>
+  <xacro:property name="wheel_length" value="0.08"/>
+
+  <!-- ===== BASE FOOTPRINT (ground reference frame) ===== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <!-- Sasi origin sits ~0.516 m above ground at neutral suspension -->
+    <origin xyz="0 0 0.516" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child  link="base_link"/>
+  </joint>
+
+  <!-- ===== ROBOT BASE REFERENCE ===== -->
+  <link name="base_link"/>
+
+  <joint name="base_link_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child  link="sasi_link"/>
+  </joint>
+
+  <!-- ===== SASI (CHASSIS) ===== -->
+  <link name="sasi_link">
+    <inertial>
+      <origin
+        xyz="-0.00645466621610113 -1.57361696606628E-06 0.0920254276218182"
+        rpy="0 0 0" />
+      <mass value="13.7450667446759" />
+      <inertia
+        ixx="0.112842316486498"
+        ixy="1.68438695236E-07"
+        ixz="-9.50083951626918E-06"
+        iyy="0.13919392775571"
+        iyz="-1.618360544586E-05"
+        izz="0.233163381332768" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sasi_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sasi_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ===== LEFT (SOL) SUSPENSION ===== -->
+  <link name="sol_suspansiyon_link">
+    <inertial>
+      <origin
+        xyz="0.000567161522966209 0.245206440526725 -0.0424145558296591"
+        rpy="0 0 0" />
+      <mass value="6.06659293735331" />
+      <inertia
+        ixx="0.00884779869693555"
+        ixy="3.49500888856754E-05"
+        ixz="1.12179749108514E-06"
+        iyy="0.0110285459323782"
+        iyz="3.8414208557224E-05"
+        izz="0.0143791642410335" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sol_suspansiyon_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sol_suspansiyon_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="sol_suspansiyon_joint" type="prismatic">
+    <origin
+      xyz="-0.000102568859919439 0.358016097182155 0.132000000000017"
+      rpy="-1.5707963267949 0 0" />
+    <parent link="sasi_link" />
+    <child  link="sol_suspansiyon_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="1000" lower="-0.05" upper="0.05" velocity="1.0"/>
+    <dynamics damping="10.0" friction="1.0"/>
+  </joint>
+
+  <!-- ===== LEFT FRONT WHEEL (SOL ON TEKERLEK) ===== -->
+  <link name="sol_on_tekerlek_link">
+    <inertial>
+      <origin xyz="0.00011538 0.00027928 -0.040076" rpy="0 0 0" />
+      <mass value="4.3939" />
+      <inertia
+        ixx="0.068939"
+        ixy="3.1133E-08"
+        ixz="-8.6412E-13"
+        iyy="0.068939"
+        iyz="6.7351E-13"
+        izz="0.13454" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sol_on_tekerlek_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <!-- Cylinder axis = Z (matches spin axis). Offset matches inertial origin Z. -->
+    <collision>
+      <origin xyz="0 0 -0.040076" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="sol_on_tekerlek_joint" type="continuous">
+    <origin
+      xyz="0.531671592131855 0.379219392674477 0.110000000000008"
+      rpy="0 0 0" />
+    <parent link="sol_suspansiyon_link" />
+    <child  link="sol_on_tekerlek_link" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0.1" friction="0.1" />
+  </joint>
+
+  <!-- ===== LEFT REAR WHEEL (SOL ARKA TEKERLEK) ===== -->
+  <link name="sol_arka_tekerlek_link">
+    <inertial>
+      <origin xyz="0.00011538 0.00027928 -0.040076" rpy="0 0 0" />
+      <mass value="4.3939" />
+      <inertia
+        ixx="0.068939"
+        ixy="3.1133E-08"
+        ixz="-8.9832E-13"
+        iyy="0.068939"
+        iyz="5.4877E-13"
+        izz="0.13454" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sol_arka_tekerlek_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.040076" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="sol_arka_tekerlek_joint" type="continuous">
+    <origin
+      xyz="-0.531904301223652 0.379219392674544 0.110000000000007"
+      rpy="0 0 0" />
+    <parent link="sol_suspansiyon_link" />
+    <child  link="sol_arka_tekerlek_link" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0.1" friction="0.1" />
+  </joint>
+
+  <!-- ===== RIGHT (SAG) SUSPENSION ===== -->
+  <link name="sag_suspansiyon_link">
+    <inertial>
+      <origin
+        xyz="-0.000567161949401873 0.245206440133471 0.042414555258123"
+        rpy="0 0 0" />
+      <mass value="6.06659293323562" />
+      <inertia
+        ixx="0.00884779869272141"
+        ixy="-3.49500775744895E-05"
+        ixz="1.12180897616453E-06"
+        iyy="0.0110285459305255"
+        iyz="-3.84141948022463E-05"
+        izz="0.0143791642350793" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sag_suspansiyon_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sag_suspansiyon_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="sag_suspansiyon_joint" type="prismatic">
+    <origin
+      xyz="-0.000102568859927987 -0.357983902817844 0.132"
+      rpy="-1.5707963267949 0 0" />
+    <parent link="sasi_link" />
+    <child  link="sag_suspansiyon_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="1000" lower="-0.05" upper="0.05" velocity="1.0"/>
+    <dynamics damping="10.0" friction="1.0"/>
+  </joint>
+
+  <!-- ===== RIGHT FRONT WHEEL (SAG ON TEKERLEK) ===== -->
+  <link name="sag_on_tekerlek_link">
+    <inertial>
+      <origin xyz="0.00030217 -7.9497E-11 0.040076" rpy="0 0 0" />
+      <mass value="4.3939" />
+      <inertia
+        ixx="0.068939"
+        ixy="-3.9571E-13"
+        ixz="-3.5054E-13"
+        iyy="0.068939"
+        iyz="1.014E-12"
+        izz="0.13454" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sag_on_tekerlek_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <!-- Right side: inertial origin Z is +0.040076 (mirrored vs left side) -->
+    <collision>
+      <origin xyz="0 0 0.040076" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="sag_on_tekerlek_joint" type="continuous">
+    <origin
+      xyz="0.531483233430389 0.37950101615144 -0.110000000000019"
+      rpy="0 0 0" />
+    <parent link="sag_suspansiyon_link" />
+    <child  link="sag_on_tekerlek_link" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0.1" friction="0.1" />
+  </joint>
+
+  <!-- ===== RIGHT REAR WHEEL (SAG ARKA TEKERLEK) ===== -->
+  <link name="sag_arka_tekerlek_link">
+    <inertial>
+      <origin xyz="0.00030103 -2.6271E-05 0.040076" rpy="0 0 0" />
+      <mass value="4.3939" />
+      <inertia
+        ixx="0.068939"
+        ixy="-7.6412E-09"
+        ixz="-2.7856E-13"
+        iyy="0.068939"
+        iyz="1.1084E-12"
+        izz="0.13454" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sadek_description/meshes/sag_arka_tekerlek_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <!-- Right side: inertial origin Z is +0.040076 (mirrored vs left side) -->
+    <collision>
+      <origin xyz="0 0 0.040076" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="sag_arka_tekerlek_joint" type="continuous">
+    <origin
+      xyz="-0.532091506139274 0.379527507969408 -0.110000000000015"
+      rpy="0 0 0" />
+    <parent link="sag_suspansiyon_link" />
+    <child  link="sag_arka_tekerlek_link" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0.1" friction="0.1" />
+  </joint>
+
+</robot>

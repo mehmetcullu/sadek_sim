@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<robot name="sadek" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="body_color" value="Gazebo/Silver" />
+
+  <!-- ===== CHASSIS ===== -->
+  <gazebo reference="sasi_link">
+    <material>${body_color}</material>
+    <self_collide>false</self_collide>
+  </gazebo>
+
+  <!-- ===== SUSPENSION JOINTS (note: reference is the joint name) ===== -->
+  <gazebo reference="sol_suspansiyon_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
+    <provideFeedback>true</provideFeedback>
+  </gazebo>
+
+  <gazebo reference="sag_suspansiyon_joint">
+    <implicitSpringDamper>true</implicitSpringDamper>
+    <provideFeedback>true</provideFeedback>
+  </gazebo>
+
+  <!-- ===== WHEELS (link names must include _link suffix) ===== -->
+  <gazebo reference="sol_on_tekerlek_link">
+    <material>${body_color}</material>
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+    <self_collide>true</self_collide>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+  </gazebo>
+
+  <gazebo reference="sol_arka_tekerlek_link">
+    <material>${body_color}</material>
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+    <self_collide>true</self_collide>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+  </gazebo>
+
+  <gazebo reference="sag_on_tekerlek_link">
+    <material>${body_color}</material>
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+    <self_collide>true</self_collide>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+  </gazebo>
+
+  <gazebo reference="sag_arka_tekerlek_link">
+    <material>${body_color}</material>
+    <mu1>2.0</mu1>
+    <mu2>2.0</mu2>
+    <self_collide>true</self_collide>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+  </gazebo>
+
+  <gazebo>
+  <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+    <parameters>$(find sadek_controller)/config/controllers.yaml</parameters>
+  </plugin>
+</gazebo>
+
+</robot>

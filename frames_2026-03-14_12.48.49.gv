@@ -1,0 +1,30 @@
+digraph G {
+"camera_link" -> "camera_color_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "camera_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_color_frame" -> "camera_color_optical_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_link" -> "camera_depth_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_depth_frame" -> "camera_depth_optical_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_footprint" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "lazer_alt_v1_1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"lazer_alt_v1_1" -> "lazer_kafa_v1_1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "lidar_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"lidar_link" -> "lidar_laser_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"sag_montaj_v1__1__1" -> "360_motaj__2__1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "sag_montaj_v1__1__1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"sag_on_montaj_v1_1" -> "360_motaj__1__1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"sag_montaj_v1__1__1" -> "sag_on_montaj_v1_1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"sol_montaj_1_v81_v1__1__1" -> "360_montaj_1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "sol_montaj_1_v81_v1__1__1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"sol_on_montaj_v1_1" -> "360_motaj_1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"sol_montaj_1_v81_v1__1__1" -> "sol_on_montaj_v1_1"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"360_motaj__2__1" -> "tekerlek_1"[label=" Broadcaster: default_authority\nAverage rate: 20.976\nBuffer length: 4.1\nMost recent transform: 340.58\nOldest transform: 336.48\n"];
+"360_motaj__1__1" -> "tekerlek_v1__3__1"[label=" Broadcaster: default_authority\nAverage rate: 20.976\nBuffer length: 4.1\nMost recent transform: 340.58\nOldest transform: 336.48\n"];
+"sag_on_montaj_v1_1" -> "tekerlek_v1__4__1"[label=" Broadcaster: default_authority\nAverage rate: 20.976\nBuffer length: 4.1\nMost recent transform: 340.58\nOldest transform: 336.48\n"];
+"360_montaj_1" -> "tekerlek_v1_1"[label=" Broadcaster: default_authority\nAverage rate: 20.976\nBuffer length: 4.1\nMost recent transform: 340.58\nOldest transform: 336.48\n"];
+"360_motaj_1" -> "tekerlek_v1__2__1"[label=" Broadcaster: default_authority\nAverage rate: 20.976\nBuffer length: 4.1\nMost recent transform: 340.58\nOldest transform: 336.48\n"];
+"sol_on_montaj_v1_1" -> "tekerlek_v1__1__1"[label=" Broadcaster: default_authority\nAverage rate: 20.976\nBuffer length: 4.1\nMost recent transform: 340.58\nOldest transform: 336.48\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1773485329.2194273"[ shape=plaintext ] ;
+}->"base_footprint";
+}

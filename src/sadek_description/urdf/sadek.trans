@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<robot name="sadek" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Sol Ön Tekerlek -->
+  <transmission name="sol_on_tekerlek_tran">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sol_on_tekerlek_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="sol_on_tekerlek_actr">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <!-- Sol Arka Tekerlek -->
+  <transmission name="sol_arka_tekerlek_tran">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sol_arka_tekerlek_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="sol_arka_tekerlek_actr">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <!-- Sağ Ön Tekerlek -->
+  <transmission name="sag_on_tekerlek_tran">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sag_on_tekerlek_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="sag_on_tekerlek_actr">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <!-- Sağ Arka Tekerlek -->
+  <transmission name="sag_arka_tekerlek_tran">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sag_arka_tekerlek_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="sag_arka_tekerlek_actr">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+</robot>

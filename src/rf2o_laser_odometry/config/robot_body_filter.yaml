@@ -1,0 +1,21 @@
+robot_body_filter:
+  type: laser_filters/LaserScanRangeFilter
+  params:
+    lower_threshold: 0.15     # Kendi kaportamızı silerken önümüzü kör etmeyelim
+    upper_threshold: 30.0     
+    use_message_range_limits: false
+    remove_infinity: true
+
+angle_filter:
+  type: laser_filters/LaserScanAngularBoundsFilter
+  params:
+    lower_angle: -3.14        
+    upper_angle: 3.14         
+    remove_point_if_outside: true
+
+intensity_filter:
+  type: laser_filters/LaserScanIntensityFilter
+  params:
+    lower_threshold: 0.0      
+    upper_threshold: 10000.0  
+    remove_point_if_outside: true

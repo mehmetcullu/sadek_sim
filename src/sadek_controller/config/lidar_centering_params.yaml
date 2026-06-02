@@ -1,0 +1,40 @@
+lidar_centering_node:
+  ros__parameters:
+    # Topic names
+    scan_topic: "/scan"
+    cmd_vel_topic: "/cmd_vel"
+    
+    # Speed parameters
+    forward_speed: 0.3      # m/s
+    min_speed: 0.05         # m/s
+    
+    # Lateral control PID gains
+    kp_lateral: 1.0         # Proportional gain
+    ki_lateral: 0.1         # Integral gain  
+    kd_lateral: 0.05        # Derivative gain
+    
+    # Heading control PID gains
+    kp_heading: 1.2         # Proportional gain
+    ki_heading: 0.05        # Integral gain
+    kd_heading: 0.02        # Derivative gain
+    
+    # Safety parameters
+    min_range: 0.05         # meters
+    max_range: 10.0         # meters
+    emergency_stop_distance: 0.3  # meters
+    
+    # Sector parameters (degrees)
+    side_sector_deg: 40.0   # Half-width for left/right sectors
+    front_sector_deg: 30.0  # Half-width for front sector
+    
+    # Distance thresholds
+    front_stop_distance: 0.6    # meters
+    front_slow_distance: 1.0    # meters
+    side_clearance: 0.6         # meters
+    
+    # Performance parameters
+    max_angular_speed: 1.2      # rad/s
+    smoothing_factor: 0.7       # Command smoothing (0-1)
+
+
+

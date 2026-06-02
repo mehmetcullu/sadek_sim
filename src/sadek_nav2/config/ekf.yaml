@@ -1,0 +1,61 @@
+# ekf.yaml
+# robot_localization paketi için EKF konfigürasyonu
+# Sadece RF2O Lazer Odometri ile başlangıç
+
+ekf_filter_node:
+  ros__parameters:
+    # Genel Ayarlar
+    frequency: 30.0
+    sensor_timeout: 0.1
+    two_d_mode: true
+    publish_tf: true
+    
+    # Frame'ler
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+    
+    # --- SENSÖR GİRDİLERİ ---
+    
+    # ODOMETRI 0: RF2O Lazer Odometri (2D Lidar-based)
+    odom0: /odom_rf2o
+    odom0_config: [true,  true,  false,   # X, Y pozisyonları (Z kullanılmaz)
+                   false, false, true,    # Yaw açısı (Roll, Pitch kullanılmaz)
+                   true,  true,  false,   # Vx, Vy lineer hızlar (Vz kullanılmaz)
+                   false, false, true]    # Vyaw açısal hız (Vroll, Vpitch kullanılmaz)
+    odom0_differential: false
+    odom0_relative: false
+    
+    # --- GÜRÜLTÜ PARAMETRELERİ ---
+    
+    # RF2O (Lidar) - Düşük gürültü, yüksek güvenilirlik
+    odom0_pose: [0.01, 0.01, 0.0, 0.0, 0.0, 0.01]      # [X, Y, Z, Roll, Pitch, Yaw]
+    odom0_twist: [0.01, 0.01, 0.0, 0.0, 0.0, 0.01]     # [Vx, Vy, Vz, Vroll, Vpitch, Vyaw]
+    
+    # --- EKF TUNING PARAMETRELERİ ---
+    
+    # Process noise (sistem modeli güvenilirliği) - 9x9 matris
+    process_noise_covariance: [0.1, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,
+                               0.0,  0.1,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,
+                               0.0,  0.0,  0.1,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,
+                               0.0,  0.0,  0.0,  0.1,  0.0,  0.0,  0.0,   0.0,   0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.1,  0.0,  0.0,   0.0,   0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.1,  0.0,   0.0,   0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.1,   0.0,   0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.1,   0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.1]
+    
+    # Initial estimate error covariance - 9x9 matris
+    initial_estimate_covariance: [0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0,
+                                 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0,
+                                 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0,
+                                 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0,
+                                 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0,
+                                 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1]
+    
+    # Çıktı konusu
+    odom_topic: /odom
